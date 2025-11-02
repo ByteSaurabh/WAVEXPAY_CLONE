@@ -1,39 +1,121 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
-import { HandCoins, Church, Building, UtensilsCrossed } from 'lucide-react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { 
+  HandCoins, 
+  Church, 
+  Landmark, 
+  UtensilsCrossed,
+  ShieldCheck,
+  Home as HomeIcon,
+  CalendarClock,
+  Armchair,
+  CircleDollarSign,
+  Users,
+  Building2,
+  Hospital,
+  Car,
+  KeyRound,
+  CreditCard,
+  GraduationCap,
+  Gauge
+} from 'lucide-react-native';
 import { colors, spacing, fontSize, borderRadius } from '../constants/theme';
 
 const AdditionalServices = () => {
-  const services = [
+  const donations = [
     { Icon: HandCoins, label: 'Donate' },
     { Icon: Church, label: 'Devotion' },
-    { Icon: Building, label: 'Ram Mandir' },
+    { Icon: Landmark, label: 'Ram Mandir' },
     { Icon: UtensilsCrossed, label: 'Donate meal' },
   ];
 
+  const financial = [
+    { Icon: ShieldCheck, label: 'LIC/\nInsurance' },
+    { Icon: HomeIcon, label: 'Municipal Tax\n& Services' },
+    { Icon: CalendarClock, label: 'Recurring\nDeposit' },
+    { Icon: Armchair, label: 'NPS' },
+    { Icon: CircleDollarSign, label: 'Loan\nRepayment' },
+  ];
+
+  const moreServices = [
+    { Icon: Users, label: 'Clubs &\nAssociations' },
+    { Icon: Building2, label: 'Apartments' },
+    { Icon: Hospital, label: 'Hospitals' },
+    { Icon: Car, label: 'Buy FASTag' },
+    { Icon: KeyRound, label: 'Rental' },
+    { Icon: CreditCard, label: 'NCMC' },
+    { Icon: GraduationCap, label: 'Education\nFees' },
+    { Icon: Gauge, label: 'Prepaid Meter\nRecharge' },
+  ];
+
   return (
-    <View style={styles.container}>
-      <View style={styles.card}>
-        <Text style={styles.title}>Donations & Devotion</Text>
-        <View style={styles.grid}>
-          {services.map((item, index) => (
-            <View key={index} style={styles.itemWrapper}>
-              <TouchableOpacity style={styles.item}>
-                <View style={styles.iconContainer}>
-                  <item.Icon size={24} color={colors.primary} />
-                </View>
-                <Text style={styles.label}>{item.label}</Text>
-              </TouchableOpacity>
-            </View>
-          ))}
+    <>
+      {/* Donations & Devotion */}
+      <View style={styles.container}>
+        <View style={styles.card}>
+          <Text style={styles.title}>Donations & Devotion</Text>
+          <View style={styles.grid}>
+            {donations.map((item, index) => (
+              <View key={index} style={styles.itemWrapper}>
+                <TouchableOpacity style={styles.item}>
+                  <View style={styles.iconContainer}>
+                    <item.Icon size={24} color={colors.primary} />
+                  </View>
+                  <Text style={styles.label}>{item.label}</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
-    </View>
+
+      {/* Financial Services & Taxes */}
+      <View style={styles.container}>
+        <View style={styles.card}>
+          <Text style={styles.title}>Financial Services & Taxes</Text>
+          <View style={styles.grid}>
+            {financial.map((item, index) => (
+              <View key={index} style={styles.itemWrapper}>
+                <TouchableOpacity style={styles.item}>
+                  <View style={styles.iconContainer}>
+                    <item.Icon size={24} color={colors.primary} />
+                  </View>
+                  <Text style={styles.label}>{item.label}</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+          </View>
+        </View>
+      </View>
+
+      {/* More Services */}
+      <View style={styles.containerLast}>
+        <View style={styles.card}>
+          <Text style={styles.title}>More Services</Text>
+          <View style={styles.grid}>
+            {moreServices.map((item, index) => (
+              <View key={index} style={styles.itemWrapper}>
+                <TouchableOpacity style={styles.item}>
+                  <View style={styles.iconContainer}>
+                    <item.Icon size={24} color={colors.primary} />
+                  </View>
+                  <Text style={styles.label}>{item.label}</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+          </View>
+        </View>
+      </View>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.md,
+  },
+  containerLast: {
     paddingHorizontal: spacing.md,
     paddingBottom: 100,
   },
